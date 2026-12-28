@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="tit desc">
+<title id="tit">04645 偏心入射正交台面参考图</title>
+<desc id="desc">一米为两格。A 圆心位于负三米零米，B 位于负零点二米零点六米，两盘半径均为半米。</desc>
+<defs>
+  <pattern id="mesh" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 80V0H80" fill="none" stroke="#496d8e" stroke-width="1.5"/><circle cx="40" cy="40" r="1.7" fill="#8caac4"/></pattern>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 12 6 0 12z" fill="#2af3e1"/></marker>
+</defs>
+<rect width="1280" height="720" fill="#eef4fa"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#122943">
+<text x="64" y="59" font-size="30" font-weight="700">气垫台上的一撞　/　偏心入射</text><text x="1210" y="57" text-anchor="end" font-size="20">04645　 ·　03 / 04 共同初态</text>
+<rect x="60" y="90" width="1160" height="527" rx="18" fill="#0c263b"/>
+<g transform="translate(880 400)">
+<rect x="-800" y="-280" width="1120" height="480" fill="url(#mesh)"/>
+<path d="M-800 0H302l-10 -6m10 6 -10 6 M0 200V-263l-6 10m6 -10 6 10" fill="none" stroke="#a3c4e7" stroke-width="2"/>
+<g font-size="19" fill="#d1e4fb" text-anchor="middle">
+<text x="-640" y="31">−4</text><text x="-320" y="31">−2</text><text x="-160" y="31">−1</text><text x="0" y="31">0</text><text x="160" y="31">1</text>
+<text x="269" y="32">x / m</text><text x="42" y="-238">y / m</text>
+<text x="56" y="-154">1</text><text x="30" y="166">−1</text></g>
+<g stroke-width="3">
+<circle cx="-480" cy="0" r="80" fill="#0ba8b1" stroke="#78fff5"/>
+<circle cx="-32" cy="-96" r="80" fill="#e89c10" stroke="#ffdb78"/>
+<path d="M-441 0h38M7 -96h38" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M-387 0h168" fill="none" stroke="#2af3e1" stroke-width="4" marker-end="url(#arrow)"/>
+</g>
+<g text-anchor="middle" fill="white" font-size="23">
+<text x="-480" y="10" font-size="32" font-weight="bold">A</text><text x="-32" y="-86" font-size="32" font-weight="bold">B</text>
+<text x="-480" y="-111">(−3, 0) m</text><text x="-102" y="-203">(−0.2, 0.6) m</text>
+<text x="-310" y="-24" fill="#54f9ea">2 m/s</text><text x="205" y="-110">初始静止</text>
+<path d="M-125 -96h-51V0m-9 -96h18m-18 96h18" fill="none" stroke="#c9e3fd" stroke-width="2"/>
+<text x="-223" y="-59">0.6 m</text>
+<path d="M-745 139h160m-160 -10v20m160 -20v20" stroke="#d8eeff" stroke-width="3"/>
+<text x="-665" y="126">1 m</text>
+</g></g>
+<text x="68" y="671" font-size="21">正交俯视　·　每格 0.5 m　·　两盘半径各 0.5 m　·　白色短线标记初始朝向</text>
+<text x="1210" y="671" text-anchor="end" font-size="20">逆时针为正</text>
+</g></svg>

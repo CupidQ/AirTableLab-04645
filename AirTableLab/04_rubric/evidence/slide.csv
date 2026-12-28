@@ -1,0 +1,2 @@
+﻿group,id,modified,time,e,mu,a_m,a_r,a_x,a_y,a_vx,a_vy,a_w,b_m,b_r,b_x,b_y,b_vx,b_vy,b_w,cx,cy,nx,ny,tx,ty,jn,jt,jx,jy,bound,slip0,slip,vn,vn1,ax1,ay1,omega_a,bx1,by1,omega_b,px0,px,py0,py,L0,L,energy0,energy
+left,slide,0,1,1,0.08,2,0.5,-3,0,2,0,0,2,0.5,-0.2,0.6,0,0,0,-0.6,0.3,0.8,0.6,-0.6,0.8,3.2,-0.256,2.7136,1.7152,0.256,1.2,0.432,-1.6,1.6,0.6432,-0.8576,0.512,1.3568,0.8576,0.512,4,4,0,0,0,0,4,3.791104

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>气垫台上的一撞 · 双圆盘实验</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='21' r='8' fill='%2300a5b0'/%3E%3Ccircle cx='23' cy='11' r='8' fill='%23ffab00'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="cases.js" defer></script>
+  <script src="solver.js" defer></script>
+  <script src="plot.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="symbols" aria-hidden="true">
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.74 2.74 0 1 1 4.8 1.9c-.85.83-2.1 1.16-2.1 2.6M12 16.8v.1"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5v14l10-7z"/><path d="M19 5v14" stroke-width="2.6"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M4.4 10a8 8 0 1 0 2-3L4 9M4 3v6h6"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header>
+  <div class="mast">
+    <h1><svg viewBox="0 0 74 40" aria-hidden="true"><path d="M0 22l20-4-2 4zm6 4h12l1 3zM11 14l16-3-4 4z" fill="currentColor"/><circle cx="33" cy="25" r="14" fill="currentColor"/><circle cx="59" cy="14.8" r="14" fill="currentColor"/></svg>气垫台上的一撞</h1>
+    <div class="tools">
+      <button id="guide" aria-label="实验说明"><svg><use href="#help"/></svg><span>实验说明</span></button>
+      <button id="save" aria-label="导出 CSV"><svg><use href="#download"/></svg><span>导出 CSV</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <nav aria-label="切换实验">
+    <div id="presets" role="group" aria-label="五种预设"></div>
+    <button id="compare" role="switch" aria-checked="false" title="让左右两组共用时间轴"><span>双组对比</span><i></i></button>
+  </nav>
+  <section class="bench" aria-label="实验工作台">
+    <div class="display">
+      <div id="plots">
+        <article class="stage">
+          <div class="head"><span class="tag"></span><b class="status"></b><time></time></div>
+          <canvas id="scene0" role="img" aria-label="圆盘运动正交图"></canvas>
+          <div class="foot"><span class="scale"></span><span class="legend"><i class="vec"></i>速度<i class="path"></i>轨迹<i class="axis"></i>法线</span></div>
+        </article>
+        <article class="stage" hidden>
+          <div class="head"><span class="tag"></span><b class="status"></b><time></time></div>
+          <canvas id="scene1" role="img" aria-label="对照组圆盘运动正交图"></canvas>
+          <div class="foot"><span class="scale"></span><span class="legend"><i class="vec"></i>速度<i class="path"></i>轨迹<i class="axis"></i>法线</span></div>
+        </article>
+      </div>
+      <section class="transport pane" aria-label="回放控制">
+        <div class="keys">
+          <button class="primary" id="play" aria-label="播放" title="播放（空格）"><svg><use href="#go"/></svg></button>
+          <button id="back" aria-label="后退一步" title="后退一步（←）"><svg><use href="#next"/></svg></button>
+          <button id="step" aria-label="前进一步" title="前进一步（→）"><svg><use href="#next"/></svg></button>
+          <button id="rewind" aria-label="从头回放" title="从头回放（R）"><svg><use href="#restart"/></svg></button>
+        </div>
+        <div class="track">
+          <div id="scrub"><i id="mark"></i><input id="timeline" type="range" min="0" max="100000" value="0" step="1" aria-label="实验时间轴"></div>
+          <output id="stamp" for="timeline"></output>
+        </div>
+        <div class="jumps">
+          <button id="jump" title="跳到选中组的碰撞时刻（J）"><svg><use href="#target"/></svg>跳至碰撞</button>
+          <select id="speed" aria-label="播放速度" title="相对播放速度">
+            <option value="0.05">0.05×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+            <option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+      </section>
+      <section id="metrics" class="pane" aria-label="当前测量值"></section>
+    </div>
+    <aside class="pane" aria-label="实验设置与测量记录">
+      <div class="tabs"><button id="editTab" aria-pressed="true">实验参数</button><button id="logTab" aria-pressed="false">碰撞记录</button></div>
+      <div id="groups" hidden><button id="group0">左组</button><button id="group1">右组</button></div>
+      <form id="form" novalidate>
+        <div id="coefficients"></div>
+        <table class="controls" aria-label="初始参数">
+          <thead><tr><th scope="col">初值</th><th scope="col"><i class="dot aqua"></i>圆盘 A</th><th scope="col"><i class="dot gold"></i>圆盘 B</th></tr></thead>
+          <tbody id="inputs"></tbody>
+        </table>
+        <div id="fast" hidden><button id="probe" type="button" aria-pressed="false">开启 60 Hz 离散对照</button><small>播放已放慢 120 倍，时间读数为物理秒。</small></div>
+        <div id="feedback" role="status"></div>
+        <div class="apply"><button id="reset" type="button" title="恢复本组预设并回到起点">重置</button><button class="primary" id="apply" type="submit">应用参数</button></div>
+      </form>
+      <section id="log" hidden aria-label="碰撞记录详情" tabindex="0"></section>
+    </aside>
+  </section>
+</main>
+<dialog id="info" aria-labelledby="dialogTitle">
+  <div class="dialogTitle"><h2 id="dialogTitle">实验说明</h2><button id="closeInfo" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div class="notes">
+    <h3>同样地撞上去，为什么转得不一样？</h3>
+    <p>从 03 开始。两盘相接的白点是接触点，点线连接两圆心。按播放，看白色刻线怎样转动。点击双组对比，左组保留 03，右组载入 04。两边只有摩擦系数不同。</p>
+    <p>在「碰撞记录」看切向速度。摩擦足够大时，两侧接触点瞬时不再相互滑动，但圆盘依然沿法线分开。动能包括平动和自转两部分。</p>
+    <h3>如何操作</h3>
+    <ul>
+      <li>先选预设，修改初值后按「应用参数」。两组对比时，先选左组或右组。换预设、应用和重置会回到起点，清空时间轴上尚未发生的事件。</li>
+      <li>拖动时间轴复查任意时刻。空格播放或暂停，← → 单步，J 跳至碰撞，R 从头回放。碰撞瞬间显示碰后速度。末尾再按播放会从头开始。</li>
+      <li>对比组共用物理时钟。05 的时长仅 1/60 s，故单独比较连续检测与帧末判重叠。开启 60 Hz 离散对照，右图是故意漏检的反例。修改 05 初值后可重置恢复反例。</li>
+      <li>导出 CSV 只包含当前时刻已经发生的碰撞。负面对照不生成虚构的冲量记录。</li>
+    </ul>
+    <h3>读图与范围</h3>
+    <p>向右为 +x，向上为 +y，逆时针为正。正交图中 x、y 采用同一比例。偏心实验在两盘逐渐分开时拉远视野，双组保持同一坐标范围。实线箭头表示速度方向，长度经压缩，数值以记录为准。长虚线为已走路径，白色短划为随盘转动的刻线。</p>
+    <p>法线从 A 指向 B，逆时针转 90° 得切向。冲量是 B 受到的冲量，剩余滑移为 B 相对 A 的接触点切向速度。均匀实心圆盘，无外力、无桌边反弹。时间与角度分别用秒和弧度表示。</p>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用浏览器的 JavaScript，再从解压后的完整目录运行。</noscript>
+</body>
+</html>

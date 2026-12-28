@@ -1,0 +1,101 @@
+[
+  {
+    "id": "same",
+    "title": "同速移动",
+    "from": "exchange",
+    "change": {
+      "b.vx": 2
+    }
+  },
+  {
+    "id": "overlap",
+    "title": "初态重叠",
+    "from": "exchange",
+    "change": {
+      "b.x": -0.8
+    }
+  },
+  {
+    "id": "separating",
+    "title": "接触但分离",
+    "from": "exchange",
+    "change": {
+      "a.x": 0.5,
+      "a.vx": -2
+    }
+  },
+  {
+    "id": "tangent",
+    "title": "恰好掠过",
+    "from": "exchange",
+    "change": {
+      "b.y": 1
+    }
+  },
+  {
+    "id": "touch",
+    "title": "接触并靠近",
+    "from": "exchange",
+    "change": {
+      "a.x": 0.5
+    }
+  },
+  {
+    "id": "miss",
+    "title": "擦肩而过",
+    "from": "exchange",
+    "change": {
+      "b.y": 1.0001
+    }
+  },
+  {
+    "id": "late",
+    "title": "超过展示时长",
+    "from": "exchange",
+    "change": {
+      "b.x": 6
+    }
+  },
+  {
+    "id": "negative",
+    "title": "非法质量",
+    "from": "exchange",
+    "change": {
+      "a.m": -1
+    }
+  },
+  {
+    "id": "empty",
+    "title": "缺失半径",
+    "from": "exchange",
+    "change": {
+      "a.r": null
+    }
+  },
+  {
+    "id": "excess",
+    "title": "恢复系数越界",
+    "from": "inelastic",
+    "change": {
+      "e": 1.01
+    }
+  },
+  {
+    "id": "negativeMu",
+    "title": "摩擦系数越界",
+    "from": "slide",
+    "change": {
+      "mu": -0.01
+    }
+  },
+  {
+    "id": "touchSpin",
+    "title": "转动初态接触",
+    "from": "slide",
+    "change": {
+      "a.x": -1,
+      "a.w": -3,
+      "b.w": 1
+    }
+  }
+]

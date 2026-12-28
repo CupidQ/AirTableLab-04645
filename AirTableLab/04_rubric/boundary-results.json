@@ -1,0 +1,14 @@
+{
+  "same": "none",
+  "overlap": "invalid",
+  "separating": "none",
+  "tangent": "none",
+  "touch": "immediate",
+  "miss": "none",
+  "late": "none",
+  "negative": "invalid",
+  "empty": "invalid",
+  "excess": "invalid",
+  "negativeMu": "invalid",
+  "touchSpin": "immediate"
+}
